@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmes | ANET-CIGH</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="programmes">
+<div id="progress"></div>
+<div id="site-header"></div>
+<main class="page-enter">
+  <section class="hero compact">
+    <div class="hero-slide active"><img src="ANET-CIGH/DAY 2/ANetGH100.jpg" alt="Formal presentations"></div>
+    <div class="hero-veil"></div>
+    <div class="wrap hero-copy">
+      <div class="crumb"><a href="index.html">Home</a> / Programmes</div>
+      <h1 data-rt>Programmes and Initiatives</h1>
+      <p>Six ways ANET-CIGH serves its alumni community.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="chips" id="pc">
+        <button class="chip on" data-v="">All</button>
+      </div>
+      <div class="grid g3" id="pl"></div>
+      <div id="detail" style="margin-top:48px"></div>
+    </div>
+  </section>
+  <section class="sec cta">
+    <div class="wrap" data-a="zoom">
+      <h2>Collaborate with us</h2>
+      <p>Alumni and institutions are invited to shape these programmes.</p>
+      <a class="btn" href="partnerships.html">Partner With Us</a>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<button id="backTop" aria-label="Back to top">&uarr;</button>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  var cats = [];
+  ANET.programmes.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+  var pc = document.getElementById("pc");
+  cats.forEach(function (c) {
+    var b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("data-v", c); b.textContent = c;
+    pc.appendChild(b);
+  });
+  function card(p) {
+    return '<a class="card" href="#' + p.id + '" style="text-decoration:none" data-a="up">' + anetPic(p.image, p.title) + '<div class="body"><span class="tag">' + p.cat + "</span><h3>" + p.title + "</h3><p>" + p.short + "</p></div></a>";
+  }
+  function draw(v) {
+    document.getElementById("pl").innerHTML = ANET.programmes.filter(function (p) { return !v || p.cat === v; }).map(card).join("");
+    document.querySelectorAll("#pl [data-a]").forEach(function (e) { e.classList.add("in"); });
+  }
+  pc.addEventListener("click", function (e) {
+    var c = e.target.closest(".chip"); if (!c) return;
+    ANET$.$$(".chip", pc).forEach(function (x) { x.classList.remove("on"); });
+    c.classList.add("on");
+    draw(c.getAttribute("data-v"));
+  });
+  draw("");
+  function showDetail() {
+    var id = location.hash.slice(1);
+    var p = ANET.programmes.find(function (x) { return x.id === id; });
+    var d = document.getElementById("detail");
+    if (!p) { d.innerHTML = ""; return; }
+    d.innerHTML = '<div class="card in" data-a="clip" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="pic" style="min-height:280px"><img src="' + p.image + '" alt=""></div><div class="body"><span class="tag">' + p.status + "</span><h2>" + p.title + "</h2><p>" + p.short + "</p><p><b>Problem:</b> " + p.problem + "</p><p><b>Objectives:</b> " + p.objectives + "</p><p><b>Who:</b> " + p.who + "</p><p><b>Activities:</b> " + p.activities + "</p><p><b>Outcomes:</b> " + p.outcomes + "</p></div></div>";
+  }
+  window.addEventListener("hashchange", showDetail);
+  showDetail();
+})();
+</script>
+</body>
+</html>

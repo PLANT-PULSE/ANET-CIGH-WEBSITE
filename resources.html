@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources | ANET-CIGH</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="resources">
+<div id="progress"></div>
+<div id="site-header"></div>
+<main class="page-enter">
+  <section class="hero compact">
+    <div class="hero-slide active"><img src="ANET-CIGH/DAY 2/ANetGH015.jpg" alt="Report review"></div>
+    <div class="hero-veil"></div>
+    <div class="wrap hero-copy">
+      <div class="crumb"><a href="index.html">Home</a> / Resources</div>
+      <h1 data-rt>Resources and Publications</h1>
+      <p>Approved public documents only.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="two">
+        <div class="f"><input id="rs" type="search" placeholder="Search resources"></div>
+        <div class="f"><select id="rc"><option value="">All categories</option><option>Annual Reports</option><option>Newsletters</option><option>Strategic Plans</option></select></div>
+      </div>
+      <div class="grid" id="rl"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<button id="backTop" aria-label="Back to top">&uarr;</button>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+function draw() {
+  var q = document.getElementById("rs").value.toLowerCase();
+  var c = document.getElementById("rc").value;
+  document.getElementById("rl").innerHTML = ANET.resources.filter(function (r) {
+    return (!c || r.cat === c) && (r.title + r.desc).toLowerCase().indexOf(q) >= 0;
+  }).map(function (r) {
+    return '<div class="card" data-a="up"><div class="body"><span class="tag">' + r.cat + "</span><h3>" + r.title + "</h3><p>" + r.desc + "</p><small>" + r.date + " · " + r.type + "</small></div></div>";
+  }).join("") || "<p>No resources match.</p>";
+}
+document.getElementById("rs").oninput = draw;
+document.getElementById("rc").onchange = draw;
+draw();
+</script>
+</body>
+</html>

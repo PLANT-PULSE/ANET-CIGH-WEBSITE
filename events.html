@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events | ANET-CIGH</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="events">
+<div id="progress"></div>
+<div id="site-header"></div>
+<main class="page-enter">
+  <section class="hero compact">
+    <div class="hero-slide active"><img src="ANET-CIGH/DAY 2/ANetGH352.jpg" alt="Handover gathering"></div>
+    <div class="hero-veil"></div>
+    <div class="wrap hero-copy">
+      <div class="crumb"><a href="index.html">Home</a> / Events</div>
+      <h1 data-rt>Events and Activities</h1>
+      <p>Training sessions, conferences, alumni meetings and industrial visits.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="chips" id="ec">
+        <button class="chip on" data-v="u">Upcoming</button>
+        <button class="chip" data-v="p">Past</button>
+        <button class="chip" data-v="a">All</button>
+      </div>
+      <div class="grid g3" id="el"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<button id="backTop" aria-label="Back to top">&uarr;</button>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  var today = new Date().toISOString().slice(0, 10);
+  function card(e) {
+    return '<div class="card" data-a="up">' + anetPic(e.image, e.title) + '<div class="body"><span class="tag">' + e.type + "</span><h3>" + e.title + "</h3><p>" + e.date + ", " + e.time + "<br>" + e.venue + "</p><p>" + e.desc + '</p><a class="btn sm dark" href="contact.html">Register interest</a></div></div>';
+  }
+  function draw(v) {
+    var l = ANET.events.filter(function (e) {
+      if (v === "a") return true;
+      if (v === "u") return e.date >= today;
+      return e.date < today;
+    });
+    document.getElementById("el").innerHTML = l.map(card).join("") || "<p>No events here yet.</p>";
+    document.querySelectorAll("#el [data-a]").forEach(function (e) { e.classList.add("in"); });
+  }
+  document.getElementById("ec").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip"); if (!c) return;
+    ANET$.$$("#ec .chip").forEach(function (x) { x.classList.remove("on"); });
+    c.classList.add("on");
+    draw(c.getAttribute("data-v"));
+  });
+  draw("u");
+})();
+</script>
+</body>
+</html>
